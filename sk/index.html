@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telka v kapse</title>
+<meta name="description" content="Ovládač Google TV a Android TV v mobile: touchpad, písanie, Asistent Google a vyhľadávanie priamo v aplikáciách.">
+<link rel="icon" href="../obrazky/logo.png">
+<link rel="alternate" hreflang="cs" href="https://telkavkapse.cz/">
+<link rel="alternate" hreflang="sk" href="https://telkavkapse.cz/sk/">
+<link rel="alternate" hreflang="x-default" href="https://telkavkapse.cz/">
+<style>
+  :root { --bg:#0e1118; --panel:#181c26; --text:#f6f0e2; --tlum:#a3a9b8; --oranz:#ff9a3c; }
+  :root[data-theme="light"] { --bg:#faf7f1; --panel:#efe8da; --text:#1b1f2a; --tlum:#5f6675; --oranz:#c25b1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .pruh { height:8px; background:linear-gradient(#e8742a 0 75%, #5c3c27 75%); }
+  main { max-width:960px; margin:0 auto; padding:40px 16px 64px; position:relative; }
+  header { display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+  header img { width:120px; height:120px; }
+  h1 { font-size:44px; line-height:1.1; margin:0; }
+  .pod { color:var(--oranz); font-size:21px; margin:6px 0 0; }
+  .ozn { display:block; width:100%; max-width:500px; margin:18px auto 30px; }
+  .ozn.kan { max-width:340px; border-radius:18px; }
+  .slogan { font-size:17px; margin:8px 0 0; opacity:.85; }
+  .karty { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin:36px 0; }
+  .karta { background:var(--panel); border-radius:16px; padding:16px 18px; }
+  .karta b { display:block; color:var(--oranz); margin-bottom:4px; }
+  .snimky { display:flex; gap:14px; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x mandatory; }
+  /* vystředění; při přetečení na úzkém displeji se pořád dá posouvat od začátku */
+  .snimky img:first-child { margin-left:auto; }
+  .snimky img:last-child { margin-right:auto; }
+  .snimky img { width:230px; height:auto; border-radius:14px; flex:0 0 auto; scroll-snap-align:start; }
+  .pozn { background:var(--panel); border-left:4px solid var(--oranz); border-radius:12px; padding:14px 18px; margin:0 0 36px; }
+  .pozn b { color:var(--oranz); }
+  .napajeni { border-left-color:#ffcc33; }
+  .napajeni p { margin:8px 0; }
+  .napajeni .cesta { background:var(--bg); border-radius:10px; padding:10px 14px; font-size:16px; }
+  .napajeni .cesta span, .napajeni .mala { color:var(--tlum); font-size:14px; }
+  .napajeni table { width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:15px; }
+  .napajeni th, .napajeni td { text-align:left; padding:6px 8px; border-bottom:1px solid rgba(128,128,128,.25); }
+  .napajeni .ano { color:#4cd08a; font-weight:600; } .napajeni .ne { color:#ff6b6b; font-weight:600; }
+
+  .novinky { background:var(--panel); border-radius:16px; padding:6px 18px 14px; margin:30px 0 0; }
+  .novinky h2 { margin:14px 0 6px; }
+  .novinky .den { color:var(--oranz); font-weight:600; font-size:15px; margin:12px 0 2px; }
+  .novinky ul { margin:0; }
+  .novinky li { margin:2px 0; }
+  .ziskat { border-left-color:#4cd08a; }
+  h2 { font-size:24px; margin:40px 0 10px; }
+  ul { padding-left:22px; margin:0; }
+  footer { margin-top:48px; color:var(--tlum); font-size:14px; }
+  a { color:var(--oranz); }
+  header .zdarma{margin:6px 0 0;font-size:14px;color:#a3a9b8}
+  header .zdarma a{color:#ff9a3c}
+  .jazyk { position:absolute; top:14px; right:16px; display:flex; gap:6px; }
+  .jazyk a { display:flex; align-items:center; gap:6px; padding:4px 9px; border-radius:999px; background:var(--panel);
+    color:var(--tlum); text-decoration:none; font-size:13px; font-weight:600; border:1px solid transparent; }
+  .jazyk a svg { border-radius:2px; box-shadow:0 0 0 1px rgba(128,128,128,.35); }
+  .jazyk a.ted { color:var(--text); border-color:var(--oranz); }
+  .jazyk a:hover { color:var(--text); }
+  .pozn.sk { border-left-color:#0b4ea2; }
+</style>
+</head>
+<body>
+<div class="pruh"></div>
+<main>
+  <nav class="jazyk" aria-label="Jazyk / Jazyk"><a href="../" hreflang="cs" lang="cs" title="Česky"><svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d7141a"/><path d="M0 0L15 10L0 20Z" fill="#11457e"/></svg>CZ</a><a href="./" hreflang="sk" lang="sk" title="Slovensky" class="ted" aria-current="page"><svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true"><rect width="30" height="20" fill="#ee1c25"/><rect width="30" height="13.3" fill="#0b4ea2"/><rect width="30" height="6.7" fill="#fff"/><path d="M6.3 4.6h7.6v5.2c0 3-1.9 4.6-3.8 5.6-1.9-1-3.8-2.6-3.8-5.6z" fill="#fff"/><path d="M6.9 5.2h6.4v4.6c0 2.6-1.6 4-3.2 4.9-1.6-.9-3.2-2.3-3.2-4.9z" fill="#ee1c25"/><path d="M9.7 6h.8v1.3h1.5v.7h-1.5v.9h1.9v.7h-1.9v1.6h-.8v-1.6H7.8v-.7h1.9V8H8.2v-.7h1.5z" fill="#fff"/><path d="M6.9 12.1c.6-.9 1.4-1.1 2-.6.4-.7 1.2-.8 1.6 0 .6-.5 1.4-.3 2 .6-.5 1.2-1.4 2-2.4 2.6-1-.6-1.9-1.4-3.2-2.6z" fill="#0b4ea2"/></svg>SK</a></nav>
+  <header>
+    <img src="../obrazky/logo.png" alt="Telka v kapse">
+    <div>
+      <h1>Telka v kapse</h1>
+      <p class="pod">Ovládač televízora v mobile pre Google TV a Android TV</p>
+      <p class="slogan">Vybité batérie? Ovládač vystrája? Večer zachrániš s Telkou.</p>
+      <p class="zdarma">Pre Česko a Slovensko vždy zadarmo · od <a href="https://aplikacedokapsy.cz/">Aplikace do kapsy</a></p>
+    </div>
+  </header>
+
+  <div class="pozn sk" style="margin-top:24px"><b>Telka zatiaľ hovorí po česky.</b> Aplikácia je v češtine,
+    slovenská verzia sa pripravuje. Ovládanie je však jednoduché a väčšinu tlačidiel spoznáš podľa ikon.</div>
+
+  <section class="novinky" id="novinky">
+    <h2>Novinky</h2>
+    <p class="den">29. 11. 2026 · verzia 0.85</p>
+    <ul>
+      <li><b>✨ MAC adresa</b> – pri zadávaní sa dvojbodky doplnia samy, stačí písať písmená a čísla alebo ju vložiť.</li>
+      <li><b>🔑 Kódy a kľúče</b> – API kľúč a podobné kódy Telka spozná a iba ich vloží do políčka na televízore, nevyhľadáva ich.</li>
+      <li><b>⌫ Mazanie</b> v políčku na televízore – Telka teraz maže priamo v texte políčka, nielen klávesom.</li>
+      <li><b>🔎 Streamlet</b> vyhľadáva, aj keď na televízore ešte nebeží – Telka ho spustí a vyhľadávanie pošle, keď sa načíta.</li>
+      <li><b>📺 Spúšťanie</b> Skylinku, HBO Max, Apple TV a SkyShowtime je overené. Kodi a aplikácie, ktoré odkaz neprevezmú, z ponuky zmizli.</li>
+    </ul>
+    <p class="den">28. 11. 2026 · verzia 0.84</p>
+    <ul>
+      <li><b>🔎 Vyhľadávanie v ďalších aplikáciách</b> – na skúšku Netflix, Disney+, Prime Video, HBO Max, SkyShowtime, Paramount+
+        a TizenTube. Vyber ich pri „Hledat v:“ a napíš, či to zabralo.</li>
+      <li><b>⌨️ Kodi:</b> Telka hneď povie, že má vlastnú klávesnicu na obrazovke a písanie z mobilu sa do neho nedostane.</li>
+      <li>Vďaka testerom, ktorí skúšali služby, ktoré sám nemám. 🙌</li>
+    </ul>
+    <p class="den">27. 11. 2026 · verzia 0.81–0.83</p>
+    <ul>
+      <li><b>🔗 Vkladanie odkazu</b> do políčka na televízore – spoľahlivejšie, aj keď je vybraná konkrétna aplikácia.</li>
+      <li><b>🔌 Televízor na kábli:</b> spresnené rady k zapínaniu z mobilu – kábel priamo do televízora, nie cez USB prevodník.</li>
+      <li><b>📶 Funguje aj cez hotspot z mobilu:</b> pripoj televízor na hotspot telefónu a Telka ho ovláda ďalej –
+        či telefón berie internet z Wi-Fi, alebo z mobilných dát. Hodí sa na chate aj na cestách.</li>
+    </ul>
+    <p class="den"><a href="../#novinky">Staršie novinky (po česky) →</a></p>
+  </section>
+
+  <div class="pozn ziskat" style="margin-top:18px"><b>Ako Telku získať?</b> Telka je teraz v testovaní na Google Play.
+    Chceš sa pridať medzi testerov? Napíš na <a href="mailto:aplikacedokapsy@gmail.com">aplikacedokapsy@gmail.com</a>
+    a pošli Gmail, s ktorým sa prihlasuješ do Obchodu Play – pošlem ti odkaz. Pre všetkých bude Telka k dispozícii čoskoro.</div>
+
+  <div class="karty">
+    <div class="karta"><b>Touchpad alebo šípky</b>Prejdeš prstom a výber na televízore sa posunie. Ťuknutie funguje ako tlačidlo OK.</div>
+    <div class="karta"><b>Hovor k televízoru</b>Ťukneš a povieš, čo chceš. Asistent Google v televízore to vyhľadá alebo urobí – rovnako ako s mikrofónom originálneho ovládača. Naplno po anglicky, po slovensky a česky zatiaľ iba jednoduché vyhľadávanie.</div>
+    <div class="karta"><b>Písanie z mobilu</b>Do políčka na televízore píšeš klávesnicou mobilu alebo diktuješ. Žiadne šípkovanie po písmenkách. Skopírovaný odkaz alebo kód (napríklad API kľúč) Telka sama spozná a vloží.</div>
+    <div class="karta"><b>Vyhľadávanie odkiaľkoľvek</b>Napíšeš názov a Telka ho vyhľadá priamo v YouTube, SmartTube alebo Stremiu – nech je televízor práve na akejkoľvek obrazovke.</div>
+    <div class="karta"><b>Spúšťanie aplikácií</b>YouTube, Netflix, Stremio, SmartTube a ďalšie otvoríš na televízore jedným ťuknutím v mobile. Svoje obľúbené si dáš na hlavnú obrazovku.</div>
+    <div class="karta"><b>Hlasitosť</b>Ovládaš ju tlačidlami v aplikácii alebo bočnými tlačidlami telefónu. Aplikácia ukazuje, ako nahlas televízor práve hrá.</div>
+    <div class="karta"><b>Makrá</b>Jedno ťuknutie zapne televízor, otvorí aplikáciu a rovno v nej vyhľadá – napríklad „Večer“: YouTube a rozprávky. A „Dobrú noc“ televízor vypne.</div>
+    <div class="karta"><b>Ovládač v upozorneniach</b>Hlasitosť, stlmenie a pauza priamo z lišty upozornení – aj na zamknutej obrazovke, bez otvárania aplikácie. Zapneš ho dlaždicou „Telka“ v rýchlych nastaveniach.</div>
+    <div class="karta"><b>Kanály ako na ovládači</b>Číselník pre klasické vysielanie: čísla s potvrdením OK, kanál +/−, predchádzajúci kanál, info o relácii, zoznam kanálov, titulky aj hlasitosť. Pre teletext a HbbTV aj farebné tlačidlá. Kto ho nepotrebuje, v menu ho skryje.</div>
+    <div class="karta"><b>Čo je na televízore</b>Telka ukáže, ktorá aplikácia na televízore práve beží – a keď to aplikácia prezradí, aj názov videa a čas.</div>
+    <div class="karta"><b>Zapnutie z mobilu</b>Telka televízor zapne, aj keď hlboko spí (cez Google Cast alebo Wake-on-LAN). Keď tlačidlo napájania podržíš, televízor ponúkne vypnutie alebo reštart. <b>Pozor na režim napájania – pozri nižšie.</b></div>
+    <div class="karta"><b>Spoľahlivé spojenie</b>Keď domáca sieť zakolíše, Telka sa v okamihu sama pripojí znova a žiadne stlačenie sa nestratí.</div>
+    <div class="karta"><b>Podľa seba</b>Poradie častí obrazovky si upravíš a čo nepotrebuješ, skryješ. K tomu Väčší ovládač pre lepšiu čitateľnosť a vlastný výber aplikácií.</div>
+    <div class="karta"><b>Nápoveda v aplikácii</b>Tlačidlo <b>?</b> ukáže, čo robí ktoré tlačidlo, a poradí, keď sa televízor nenájde.</div>
+    <div class="karta"><b>Bez reklám a účtov</b>Žiadne sledovanie. Telka komunikuje iba s tvojím televízorom v domácej sieti.</div>
+    <div class="karta"><b>Bezpečne</b>Spojenie s televízorom je šifrované a Telka si pri každom pripojení overí, že komunikuje naozaj s tvojím televízorom. Keby sa zaň v sieti vydávalo iné zariadenie, nič mu nepošle.</div>
+  </div>
+
+  <div class="pozn"><b>Netflix, Disney+, HBO Max a spol.</b> – aplikácie najväčších streamovacích gigantov si strážia
+    vlastné pravidlá, takže v nich ovládanie pôjde mierne obmedzene. Spustíš ich, šípky, touchpad, prehrávanie aj hlasitosť
+    fungujú normálne. Majú však vlastnú klávesnicu na obrazovke, kam sa písanie z mobilu nedostane. Vyhľadávanie z Telky
+    v nich ešte len skúšame, takže zatiaľ najspoľahlivejšie vyhľadáš hlasom – <b>Ťukni a mluv</b> a Asistent v televízore to nájde.</div>
+
+  <div class="snimky">
+    <img src="../obrazky/snimek-1.jpg" alt="Touchpad v mobile">
+    <img src="../obrazky/snimek-2.jpg" alt="Šípky a všetky tlačidlá">
+    <img src="../obrazky/snimek-3.jpg" alt="Hovor, píš a vyhľadávaj">
+  </div>
+
+  <h2>Ovládač v upozorneniach</h2>
+  <p>Hlasitosť, stlmenie a pauza rovno z lišty upozornení – aj na zamknutej obrazovke, bez otvárania aplikácie.
+    Zapneš ho dlaždicou <b>Telka</b> v rýchlych nastaveniach (alebo v aplikácii v menu televízora).</p>
+  <img class="ozn" src="../obrazky/ovladac-v-oznameni.png" alt="Ovládač Telky v lište upozornení a dlaždica Telka v rýchlych nastaveniach">
+
+  <h2>Podľa seba</h2>
+  <p>V menu televízora ťukni na <b>Uspořádat obrazovku</b>. Šípkami posunieš nahor, čo používaš najviac – napríklad aplikácie
+    nad ovládač – a čo nepotrebuješ, jedným ťuknutím skryješ (napríklad hlasitosť, keď zvuk riadi soundbar). Napájanie zostane vždy poruke.
+    Hneď vedľa je <b>Větší ovladač</b>, ktorý zväčší celú Telku pre lepšiu čitateľnosť.</p>
+  <img class="ozn kan" src="../obrazky/usporadat.jpg" alt="Usporiadanie obrazovky v Telke">
+
+  <h2>Kanály ako na ovládači</h2>
+  <p>Pre tých, ktorí pozerajú anténu, kábel alebo IPTV s číslami kanálov. Ťukneš na <b>123</b> vedľa touchpadu, vyťukáš číslo
+    a <b>OK</b> prepne hneď – bez čakania. <b>Předchozí</b> ťa vráti na kanál, na ktorom si bol predtým, a hore vidíš, čo práve píšeš.
+    Bočné tlačidlá hlasitosti telefónu fungujú aj tu. Pre teletext a HbbTV si zapneš aj <b>farebné tlačidlá</b>.</p>
+  <img class="ozn kan" src="../obrazky/kanaly.jpg" alt="Číselník kanálov v Telke">
+
+  <div class="pozn"><b>Asistent Google a slovenčina</b> – Telka odovzdá tvoj hlas Asistentovi v televízore a ten potom
+    rozhoduje, čo dokáže. <b>Po slovensky</b> či po česky zvládne iba jednoduché vyhľadávanie (názov filmu, videa, herca); príkazy ako spustenie
+    aplikácie alebo ovládanie televízora nefungujú – rovnako ako s originálnym ovládačom. <b>Po anglicky</b> dokáže všetko:
+    „Open Netflix“, „Play Matrix on YouTube“, „Volume up“, „What's the weather?“. Stačí prepnúť jazyk televízora
+    v Nastaveniach → Systém → Jazyk na English.</div>
+
+  <div class="pozn napajeni"><b>⚡ Dôležité: aby sa dal televízor zapnúť z mobilu</b>
+    <p>V spánku sa televízor môže úplne odpojiť zo siete – a potom ho nezobudí nič, ani Telka. Rozhoduje energetický režim v televízore:</p>
+    <p class="cesta">Nastavenia → Systém → Napájanie a energia → Energetický režim<br>
+      <span>(po anglicky Energy mode: Increased = Zvýšený, Optimized = Optimalizovaný)</span></p>
+    <table>
+      <tr><th></th><th>Zvýšený</th><th>Optimalizovaný</th></tr>
+      <tr><td>Televízor na <b>kábli</b></td><td class="ano">✓ zapne</td><td>? podľa modelu – s&nbsp;MAC adresou v Telke</td></tr>
+      <tr><td>Televízor na <b>Wi-Fi</b></td><td class="ano">✓ zapne</td><td class="ano">✓ zapne – s&nbsp;MAC adresou v Telke</td></tr>
+    </table>
+    <p><b>Odporúčanie:</b> televízor na <b>Wi-Fi</b> → nechaj <b>Optimalizovaný</b> a v Telke doplň <b>MAC adresu</b> televízora
+      (pozri nižšie) – Telka ho zapne a v spánku takmer nič nespotrebuje. Televízor na <b>kábli</b> → zapoj kábel <b>priamo do televízora</b>, doplň MAC adresu a skús <b>Optimalizovaný</b>.
+      Niektoré modely sa tak zobudia, iné potrebujú <b>Zvýšený</b>.</p>
+    <p><b>🔌 Pozor na USB sieťový prevodník.</b> Keď televízor pripájaš káblom cez USB prevodník (napríklad kvôli rýchlejšej sieti),
+      v spánku sa vypne spolu s USB portmi a kúzelný paket nemá kto zachytiť. Na zapínanie z mobilu zapoj kábel
+      do <b>vstavaného sieťového portu</b> televízora – aj 100 Mb/s na Netflix vo 4K bohato stačí.</p>
+    <p><b>✨ Kúzelný paket.</b> Spiaci televízor v režime Optimalizovaný zostane na Wi-Fi (a niektoré modely aj na kábli), ale
+      počúva už iba na tzv. <b>kúzelný paket</b> (Wake-on-LAN) – zvláštnu správu, ktorá obsahuje jeho MAC adresu. Telka ho pošle
+      sama, len musí MAC adresu poznať. Zadáš ju v Telke cez <b>✎ pri televízore</b> (v ponuke pod jeho názvom).</p>
+    <p class="cesta">MAC adresu nájdeš v televízore: Nastavenia → Sieť a internet → tvoja Wi-Fi sieť → MAC adresa<br>
+      (prípadne Nastavenia → Systém → Informácie → Stav)<br>
+      <span>(vyzerá napríklad takto: A1:B2:C3:D4:E5:F6 · kábel aj Wi-Fi majú každý svoju – zadaj tú, cez ktorú je televízor pripojený)</span></p>
+    <p><b>Koľko to stojí?</b> V spánku v režime <b>Optimalizovaný</b> berie televízor zvyčajne menej ako <b>1 W</b> – zhruba euro-dve za rok.
+      V režime <b>Zvýšený</b> zostáva hore viac vecí (sieť, Cast, rýchly štart) a televízor berie zvyčajne okolo <b>10 W</b>
+      (podľa modelu zhruba 5–20 W). Pri cene elektriny 0,20 €/kWh to robí asi <b>5 centov denne, okolo 18 € za rok</b>.</p>
+    <p><b>Pre porovnanie – pri sledovaní:</b> bežný televízor (55–65″) berie orientačne <b>70–150 W</b>, s obrazom HDR aj viac.
+      Hodina sledovania tak stojí asi <b>1,5–6 centov</b>.</p>
+    <p class="mala">Uvedené hodnoty sú priemerné, presná spotreba závisí od modelu a veľkosti – nájdeš ju na energetickom štítku a v návode svojho televízora (databáza EPREL). Overené na televízoroch TCL s Google TV;
+      pri iných značkách sa názvy v nastaveniach môžu mierne líšiť (napríklad „Pohotovostný režim → Bez obrazovky“).</p>
+  </div>
+
+  <h2>Súkromie a bezpečnosť</h2>
+  <ul>
+    <li><b>Žiadny internet navyše</b> – Telka komunikuje iba s televízorom v tvojej domácej sieti. Žiadne účty, reklamy, štatistiky ani sledovanie.</li>
+    <li><b>Šifrované spojenie</b> – stlačenia, písanie aj hlas idú do televízora šifrovane, rovnako ako pri originálnej aplikácii Google TV.</li>
+    <li><b>Spárovanie kódom</b> – mobil sa s televízorom spojí iba po opísaní kódu z obrazovky. Bez neho televízor nikto cudzí neovládne.</li>
+    <li><b>Overený televízor</b> – Telka si pri spárovaní zapamätá „odtlačok“ televízora a pri každom pripojení ho skontroluje. Keby sa za televízor vydávalo iné zariadenie v sieti, nič mu nepošle a upozorní ťa.</li>
+    <li><b>Mikrofón iba na ťuknutie</b> – nahráva sa, len keď ťukneš na „Ťukni a mluv“, a zvuk ide rovno do televízora.</li>
+  </ul>
+  <p style="color:var(--tlum)">Nepriestrelné nie je nič, ale pre ovládač v domácej sieti je to viac než dosť.</p>
+
+  <h2>Ako je to s cenou?</h2>
+  <p>Telka vznikla doma, pre náš televízor – a <b>pre Česko a Slovensko zostane vždy zadarmo</b>. To platí.</p>
+  <p>Rád ju však ponúknem aj ďalším ľuďom vo svete. Tam si ju najprv vyskúšaš zadarmo, a keď zistíš, že ti zachraňuje večery,
+    raz zaplatíš a je tvoja – navždy. Žiadne predplatné, žiadne reklamy, žiadne prikupovanie ďalších funkcií.</p>
+
+  <h2>Čo potrebuješ</h2>
+  <ul>
+    <li>Televízor alebo prijímač (box) s <b>Google TV alebo Android TV</b> – TCL, Sony, Philips, Hisense, Xiaomi, Chromecast s Google TV a ďalšie</li>
+    <li>V televízore službu <b>Android TV Remote Service</b> vo verzii 5 alebo novšej – verziu nájdeš v televízore v Nastaveniach → Aplikácie, aktualizácia ide cez Obchod Play (nové televízory ju majú vždy)</li>
+    <li>Mobil s Androidom 8 alebo novším</li>
+    <li>Mobil a televízor v rovnakej domácej sieti (jedno pokojne na Wi-Fi, druhé na kábli) – alebo televízor pripojený na hotspot z tvojho mobilu</li>
+    <li>Na hovorenie k televízoru zapnutého Asistenta Google (nie režim „iba aplikácie“)</li>
+    <li>Na písanie z mobilu klávesnicu Gboard na televízore (predvolená na väčšine televízorov) – Nastavenia → Systém → Klávesnica</li>
+  </ul>
+  <p style="color:var(--tlum)">Televízory Samsung (Tizen) a LG (webOS) zatiaľ podporované nie sú.</p>
+
+  <footer>
+    <p><a href="../soukromi.html">Zásady ochrany súkromia (po česky) / Privacy policy</a> · <a href="../podminky.html">Podmienky používania (po česky) / Terms of use</a> · Vývojár: Aplikace do kapsy · Kontakt: <a href="mailto:aplikacedokapsy@gmail.com">aplikacedokapsy@gmail.com</a></p>
+    <p>Telka v kapse je nezávislá aplikácia, nie je produktom spoločnosti Google. Google TV, Android TV a Google Cast sú ochranné známky spoločnosti Google LLC.</p>
+  </footer>
+</main>
+</body>
+</html>
