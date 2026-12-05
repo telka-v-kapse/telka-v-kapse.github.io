@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telka v kapse – návod krok za krokom</title>
+<meta name="description" content="Ako Telku nainštalovať, spárovať s televízorom a ovládať – krok za krokom, aj pre úplných začiatočníkov.">
+<style>
+  :root { --text:#1b1f2a; --tlum:#5f6675; --akc:#c25b1c; --bg:#faf7f1; --karta:#fff; --okraj:#e6e0d4; }
+  @media (prefers-color-scheme: dark) { :root { --text:#e9ecf3; --tlum:#a3a9b8; --akc:#ff9a3c; --bg:#0e1118; --karta:#171b25; --okraj:#262c3a; } }
+  body { margin:0; background:var(--bg); color:var(--text); font:18px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:28px 16px 64px; }
+  h1 { font-size:30px; line-height:1.25; margin:0 0 6px; }
+  h2 { font-size:22px; margin:40px 0 10px; color:var(--akc); }
+  .pod { color:var(--tlum); margin:0 0 20px; }
+  .obsah { background:var(--karta); border:1px solid var(--okraj); border-radius:14px; padding:12px 18px; }
+  .obsah ol { margin:6px 0; padding-left:22px; } .obsah a { color:var(--text); }
+  ol.kroky { counter-reset:k; list-style:none; padding:0; margin:0; }
+  ol.kroky > li { counter-increment:k; position:relative; background:var(--karta); border:1px solid var(--okraj);
+    border-radius:14px; padding:14px 16px 14px 62px; margin:10px 0; }
+  ol.kroky > li::before { content:counter(k); position:absolute; left:14px; top:13px; width:34px; height:34px; border-radius:50%;
+    background:var(--akc); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .tip { border-left:4px solid var(--akc); background:var(--karta); padding:10px 14px; border-radius:0 10px 10px 0; margin:12px 0; }
+  .pozor { border-left-color:#c2341c; }
+  b.tl { background:var(--karta); border:1px solid var(--okraj); border-radius:8px; padding:1px 7px; white-space:nowrap; font-weight:600; }
+  dl dt { font-weight:700; margin-top:14px; } dl dd { margin:2px 0 0 0; }
+  a { color:var(--akc); } .mala { color:var(--tlum); font-size:15px; }
+  .zpet { display:inline-block; margin-bottom:14px; }
+</style>
+</head>
+<body><main>
+<a class="zpet" href="./">← Telka v kapse</a>
+<h1>Návod krok za krokom</h1>
+<p class="pod">Od inštalácie po prvé „ovládam!“ – za pár minút, aj keď sa v technike veľmi nevyznáš.
+<br><span class="mala">Aplikácia je zatiaľ po česky – nápisy na tlačidlách preto uvádzame tak, ako ich v nej uvidíš.</span></p>
+
+<div class="obsah"><b>Obsah</b>
+<ol>
+  <li><a href="#potrebujes">Čo budeš potrebovať</a></li>
+  <li><a href="#instalacia">Inštalácia</a></li>
+  <li><a href="#parovanie">Spárovanie s televízorom</a></li>
+  <li><a href="#ovladanie">Základné ovládanie</a></li>
+  <li><a href="#pisanie">Písanie, hľadanie a hlas</a></li>
+  <li><a href="#aplikacie">Spúšťanie aplikácií</a></li>
+  <li><a href="#zapnutie">Zapnutie a vypnutie televízora</a></li>
+  <li><a href="#vychytavky">Šikovné vychytávky</a></li>
+  <li><a href="#problemy">Keď niečo nejde</a></li>
+</ol></div>
+
+<h2 id="potrebujes">1. Čo budeš potrebovať</h2>
+<ul>
+  <li><b>Televízor alebo krabičku s Google TV alebo Android TV</b> (napríklad TCL, Sony, Philips, Hisense, Xiaomi alebo Chromecast s Google TV).
+    Spoznáš to podľa toho, že v televízore je Obchod Play a YouTube.</li>
+  <li><b>Mobil s Androidom</b> (verzia 8 alebo novšia – to má skoro každý telefón z posledných rokov).</li>
+  <li><b>Mobil aj televízor v rovnakej domácej sieti</b> – pripojené k rovnakej Wi-Fi (televízor môže byť pokojne na kábli).</li>
+</ul>
+<div class="tip">Do televízora <b>nič neinštaluješ</b>. Telka používa službu, ktorú televízor už má v sebe.</div>
+
+<h2 id="instalacia">2. Inštalácia</h2>
+<ol class="kroky">
+  <li>V mobile otvor <b>Obchod Play</b> a vyhľadaj <b>Telka v kapse</b>
+    (alebo rovno <a href="https://play.google.com/store/apps/details?id=cz.telkavkapse">tento odkaz</a>).</li>
+  <li>Ťukni na <b class="tl">Inštalovať</b> a potom na <b class="tl">Otvoriť</b>.</li>
+  <li>Keď sa Telka opýta na <b>upozornenia</b>, môžeš povoliť – hodí sa pre ovládač na lište. Na <b>mikrofón</b> sa opýta, až ho prvýkrát použiješ.</li>
+</ol>
+
+<h2 id="parovanie">3. Spárovanie s televízorom (len prvýkrát)</h2>
+<ol class="kroky">
+  <li><b>Zapni televízor</b> a uisti sa, že mobil je na rovnakej Wi-Fi ako televízor.</li>
+  <li>Telka sama hľadá televízory v sieti. O chvíľu sa v zozname objaví ten tvoj – <b>ťukni naň</b>
+    (alebo na <b class="tl">Spárovat ›</b> vedľa neho).</li>
+  <li>Na <b>obrazovke televízora</b> sa ukáže krátky <b>kód</b> (písmená a čísla).</li>
+  <li><b>Opíš kód do mobilu</b> a potvrď. O sekundu je hotovo – hore uvidíš názov televízora a zelené <b>Připojeno</b>.</li>
+  <li>Vyskúšaj: ťukni na <b class="tl">Domů</b> ⌂ – televízor skočí na hlavnú obrazovku. <b>Ovládaš!</b> 🎉</li>
+</ol>
+<div class="tip">Párovať stačí <b>raz</b>. Nabudúce sa Telka pripojí sama hneď po otvorení.
+Telku môžeš mať vo viacerých telefónoch v rodine – každý mobil sa spáruje zvlášť a televízor si ich pamätá všetky.</div>
+<div class="tip pozor"><b>Televízor sa v zozname neukázal?</b> Skontroluj, že je zapnutý a že mobil <b>nie je na sieti pre hostí</b>
+(tá zariadenia pred sebou skrýva). Pomôže aj zadať adresu televízora ručne – nájdeš ju v televízore v
+<i>Nastavenia → Sieť a internet → tvoja sieť</i> (vyzerá napríklad ako 192.168.1.25).</div>
+
+<h2 id="ovladanie">4. Základné ovládanie</h2>
+<dl>
+  <dt>Šípky a OK</dt>
+  <dd>Veľký kruh v strede je ako na ovládači: šípkami sa posúvaš, <b>OK</b> potvrdí. Podržaním šípky sa posúva ďalej.</dd>
+  <dt>Touchpad</dt>
+  <dd>Vpravo nad kruhom prepneš na <b>Touchpad</b>: prejdi prstom hore, dole alebo do strany = posun, ťuknutie = OK.
+    Kto je zvyknutý na šípky, prepne späť na tom istom mieste.</dd>
+  <dt>Späť, Domov, Prehrať/pauza, Ponuka</dt>
+  <dd>Štyri okrúhle tlačidlá pod ovládačom (v aplikácii <i>Zpět, Domů, Hrát/pauza, Nabídka</i>) – presne ako na originálnom ovládači.</dd>
+  <dt>Hlasitosť</dt>
+  <dd>Tlačidlami <b>−</b> a <b>+</b>, alebo <b>bočnými tlačidlami mobilu</b>. Ťuknutím na číslo v strede televízor stlmíš.</dd>
+  <dt>Napájanie</dt>
+  <dd>Červené tlačidlo ⏻: ťuknutie televízor uspí alebo zapne, podržanie ponúkne úplné vypnutie alebo reštart.</dd>
+  <dt>Čísla kanálov</dt>
+  <dd>Na anténu, kábel alebo IPTV ťukni na <b>123</b> vedľa touchpadu: číselník, kanál +/−, predchádzajúci kanál, titulky.</dd>
+</dl>
+<div class="tip">Nevieš, čo robí ktoré tlačidlo? Ťukni hore na <b class="tl">?</b> – Telka ukáže nápovedu ku všetkým tlačidlám.</div>
+
+<h2 id="pisanie">5. Písanie, hľadanie a hlas</h2>
+<ol class="kroky">
+  <li><b>Písanie:</b> keď je na televízore otvorené políčko pre text (napríklad hľadanie v YouTube), napíš text v Telke
+    v časti <b>Psaní a hledání</b> – objaví sa rovno na televízore. Žiadne šípkovanie po písmenkách.</li>
+  <li><b>Hľadanie odkiaľkoľvek:</b> napíš názov a ťukni na 🔍 – Telka otvorí aplikáciu a rovno v nej vyhľadá.
+    Pri <b>Hledat v:</b> si vyberieš, kde hľadať.</li>
+  <li><b>Hovor k televízoru:</b> ťukni na <b class="tl">🎙 Ťukni a mluv k televizi</b> a povedz, čo chceš. Vybaví to Google Asistent v televízore.
+    Po slovensky a po česky zvládne hľadanie (názov filmu, herec), po anglicky vie všetko.</li>
+</ol>
+<div class="tip">Skopírovaný odkaz alebo dlhý kód (heslo k Wi-Fi, prihlasovací kód) Telka spozná sama a ponúkne vloženie na televízor.</div>
+
+<h2 id="aplikacie">6. Spúšťanie aplikácií</h2>
+<p>V časti <b>Spustit aplikaci</b> ťukni na YouTube, Netflix alebo inú aplikáciu – na televízore sa hneď otvorí.
+Pod <b>Všechny aplikace ▾</b> nájdeš ďalšie a svoje obľúbené si dáš na hlavnú obrazovku.</p>
+<p class="mala">Aplikácie veľkých streamovacích služieb (Netflix, Disney+, HBO Max) majú vlastnú klávesnicu na obrazovke, kam písanie z mobilu nedosiahne –
+v nich hľadaj hlasom.</p>
+
+<h2 id="zapnutie">7. Zapnutie a vypnutie televízora</h2>
+<ol class="kroky">
+  <li><b>Vypnutie:</b> ťukni na ⏻ – televízor sa uspí.</li>
+  <li><b>Zapnutie:</b> ťukni na ⏻ znova. Telka televízor zobudí, aj keď spí.</li>
+  <li>Aby to fungovalo spoľahlivo, doplň <b>MAC adresu televízora</b> (Telka si o ňu po spárovaní sama povie):
+    ťukni hore na <b>názov televízora ▾</b> → <b>✎</b> pri televízore → MAC adresa. V televízore ju nájdeš v
+    <i>Nastavenia → Sieť a internet → tvoja Wi-Fi → MAC adresa</i>.</li>
+</ol>
+<div class="tip pozor">Televízor sa nedá zapnúť? Pozri sa v televízore do
+<i>Nastavenia → Systém → Napájanie a energia → Energetický režim</i>. Podrobnosti a spotrebu v spánku nájdeš
+<a href="./">na hlavnej stránke</a>.</div>
+
+<h2 id="vychytavky">8. Šikovné vychytávky</h2>
+<dl>
+  <dt>Ovládač v upozorneniach</dt>
+  <dd>Hlasitosť a pauza rovno z lišty, aj na zamknutom mobile. Zapneš ho v ponuke pod <b>názvom televízora ▾</b>
+    alebo dlaždicou <b>Telka</b> v rýchlych nastaveniach (stiahni lištu dvakrát dole → ceruzka → pretiahni dlaždicu).</dd>
+  <dt>Zapnúť televízor bez otvárania aplikácie</dt>
+  <dd>Podrž ikonu Telky na ploche a vyber <b>Zapnout televizi</b> alebo <b>Vypnout televizi</b>. Odkaz si môžeš pretiahnuť aj na plochu.</dd>
+  <dt>Makrá</dt>
+  <dd>Jedno ťuknutie urobí viac krokov – napríklad „Večer“: zapne televízor, otvorí YouTube a vyhľadá rozprávky. Podržaním makro upravíš.</dd>
+  <dt>Podľa seba</dt>
+  <dd>V ponuke pod <b>názvom televízora ▾</b>: <b>Uspořádat obrazovku</b> (čo nepotrebuješ, skryješ) a <b>Větší ovladač</b> pre lepšiu čitateľnosť.</dd>
+  <dt>Viac televízorov</dt>
+  <dd>Ďalší televízor pridáš v ponuke pod <b>názvom televízora ▾</b>. Prepínaš medzi nimi tamtiež.</dd>
+</dl>
+
+<h2 id="problemy">9. Keď niečo nejde</h2>
+<dl>
+  <dt>Píše „Nespárováno“</dt>
+  <dd>Televízor mobil nepozná (napríklad po resete alebo aktualizácii). Ťukni na <b class="tl">Spárovat</b> a opíš kód z televízora – ako prvýkrát.</dd>
+  <dt>Píše „Televize neodpovídá“</dt>
+  <dd>Televízor je asi vypnutý alebo stratil Wi-Fi. Skús ⏻ (zapnutie), prípadne skontroluj, že je mobil doma na rovnakej Wi-Fi.</dd>
+  <dt>Písanie sa na televízore neobjaví</dt>
+  <dd>Na televízore musí byť otvorené políčko pre text. V televízore má byť klávesnica <b>Gboard</b>
+    (<i>Nastavenia → Systém → Klávesnica</i>).</dd>
+  <dt>Hovorenie nefunguje</dt>
+  <dd>V televízore musí byť zapnutý Google Asistent (nie režim „len aplikácie“) a Telka musí mať povolený mikrofón.</dd>
+  <dt>Nič z toho nepomohlo</dt>
+  <dd>Ťukni vpravo hore na drobný údaj <b>diagnostika</b>, daj <b class="tl">Kopírovat záznam</b> a pošli ho na
+    <a href="mailto:aplikacedokapsy@gmail.com">aplikacedokapsy@gmail.com</a> s pár slovami, čo sa deje. Ozvem sa.</dd>
+</dl>
+
+<p class="mala" style="margin-top:48px">Telka v kapse je nezávislá aplikácia, nie je produktom spoločnosti Google ani výrobcov televízorov.
+Google TV, Android TV a Google Cast sú ochranné známky spoločnosti Google LLC.<br>
+<a href="./">Hlavná stránka</a> · <a href="../navod.html">Po česky</a> · <a href="../soukromi.html">Súkromie</a> · <a href="../podminky.html">Podmienky</a></p>
+</main></body></html>
