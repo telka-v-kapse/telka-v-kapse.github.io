@@ -40,6 +40,10 @@
   .snimky img { width:230px; height:auto; border-radius:14px; flex:0 0 auto; scroll-snap-align:start; }
   .pozn { background:var(--panel); border-left:4px solid var(--oranz); border-radius:12px; padding:14px 18px; margin:0 0 36px; }
   .pozn b { color:var(--oranz); }
+  .pozn.pozor { border:2px solid var(--oranz); border-left-width:6px; display:flex; gap:14px; align-items:flex-start; }
+  .pozn.pozor .ikona { flex:0 0 34px; height:34px; color:var(--oranz); margin-top:2px; }
+  .pozn.pozor h3 { margin:0 0 6px; font-size:18px; color:var(--oranz); }
+  .pozn.pozor ul { margin:6px 0 8px; padding-left:20px; }
   .napajeni { border-left-color:#ffcc33; }
   .napajeni p { margin:8px 0; }
   .napajeni .cesta { background:var(--bg); border-radius:10px; padding:10px 14px; font-size:16px; }
@@ -216,11 +220,14 @@
     televizích <b>TCL 65C7K a 65C7L</b> a krabičce <b>Homatics Dongle R 4K</b> – na nich předvede úplně všechno, co aktuálně umí.
     Ostatní telefony, televize a krabičky průběžně zkoušíme s testery. Co půjde udělat a zařídit, to v Telce bude.</div>
 
-  <div class="pozn"><b>Každá televize je trochu jiná.</b> Šipky, OK, Zpět a Domů fungují všude, kde jde Telku spárovat.
-    U ostatního – hlasitost (třeba přes soundbar), psaní (potřebuje klávesnici Gboard), Vstupy, Nastavení, barevná tlačítka nebo
-    zapnutí ze spánku – záleží na tom, co televize přes síť dovolí. Krabička napájená z USB televize se při vypnuté televizi
-    vypne úplně, takže ji z mobilu nevzbudíš. Pak zbývá originální ovladač. Když ti něco nejde,
-    <a href="#nefunguje">napiš mi</a> přesný model televize a podívám se na to.</div>
+  <div class="pozn pozor"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2" fill="currentColor"/></svg><div>
+    <h3>Systémová tlačítka nemusí fungovat na každé televizi</h3>
+    Šipky, OK, Zpět a&nbsp;Domů fungují všude, kde jde Telku spárovat. U&nbsp;ostatních tlačítek záleží na tom, co výrobce televize
+    dovolí ovládat přes síť:
+    <ul><li>Vstupy, Nastavení a&nbsp;Nabídka</li><li>hlasitost přes soundbar nebo receiver</li><li>barevná tlačítka</li>
+    <li>zapnutí ze spánku (krabička napájená z&nbsp;USB televize se s&nbsp;ní vypne úplně)</li><li>psaní (potřebuje klávesnici Gboard)</li></ul>
+    Co nejde přes síť, zatím obstará originální ovladač. Podporu dalších televizí <b>postupně doplňujeme</b> – když ti něco
+    nejde, <a href="#nefunguje">napiš mi</a> přesný model televize a&nbsp;podívám se na to.</div></div>
 
   <div class="pozn"><b>Netflix, Disney+, HBO Max a spol.</b> – aplikace největších streamovacích gigantů si hlídají
     vlastní pravidla, takže v nich ovládání pojede lehce omezeně. Spustíš je, šipky, touchpad, přehrávání i hlasitost

@@ -40,6 +40,10 @@
   .snimky img { width:230px; height:auto; border-radius:14px; flex:0 0 auto; scroll-snap-align:start; }
   .pozn { background:var(--panel); border-left:4px solid var(--oranz); border-radius:12px; padding:14px 18px; margin:0 0 36px; }
   .pozn b { color:var(--oranz); }
+  .pozn.pozor { border:2px solid var(--oranz); border-left-width:6px; display:flex; gap:14px; align-items:flex-start; }
+  .pozn.pozor .ikona { flex:0 0 34px; height:34px; color:var(--oranz); margin-top:2px; }
+  .pozn.pozor h3 { margin:0 0 6px; font-size:18px; color:var(--oranz); }
+  .pozn.pozor ul { margin:6px 0 8px; padding-left:20px; }
   .napajeni { border-left-color:#ffcc33; }
   .napajeni p { margin:8px 0; }
   .napajeni .cesta { background:var(--bg); border-radius:10px; padding:10px 14px; font-size:16px; }
@@ -184,11 +188,14 @@
     televízoroch <b>TCL 65C7K a 65C7L</b> a boxe <b>Homatics Dongle R 4K</b> – na nich predvedie úplne všetko, čo momentálne vie.
     Ostatné telefóny, televízory a boxy priebežne skúšame s testermi. Čo pôjde urobiť a zariadiť, to v Telke bude.</div>
 
-  <div class="pozn"><b>Každý televízor je trochu iný.</b> Šípky, OK, Späť a Domov fungujú všade, kde ide Telku spárovať.
-    Pri ostatnom – hlasitosť (napríklad cez soundbar), písanie (potrebuje klávesnicu Gboard), Vstupy, Nastavenia, farebné tlačidlá alebo
-    zapnutie zo spánku – záleží na tom, čo televízor cez sieť dovolí. Box napájaný z USB televízora sa pri vypnutom televízore
-    vypne úplne, takže ho z mobilu nezobudíš. Potom zostáva originálny ovládač. Keď ti niečo nejde,
-    <a href="#nefunguje">napíš mi</a> presný model televízora a pozriem sa na to.</div>
+  <div class="pozn pozor"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2" fill="currentColor"/></svg><div>
+    <h3>Systémové tlačidlá nemusia fungovať na každom televízore</h3>
+    Šípky, OK, Späť a&nbsp;Domov fungujú všade, kde ide Telku spárovať. Pri ostatných tlačidlách záleží na tom, čo výrobca televízora
+    dovolí ovládať cez sieť:
+    <ul><li>Vstupy, Nastavenia a&nbsp;Ponuka</li><li>hlasitosť cez soundbar alebo receiver</li><li>farebné tlačidlá</li>
+    <li>zapnutie zo spánku (box napájaný z&nbsp;USB televízora sa s&nbsp;ním vypne úplne)</li><li>písanie (potrebuje klávesnicu Gboard)</li></ul>
+    Čo nejde cez sieť, zatiaľ obstará originálny ovládač. Podporu ďalších televízorov <b>postupne dopĺňame</b> – keď ti niečo
+    nejde, <a href="#nefunguje">napíš mi</a> presný model televízora a&nbsp;pozriem sa na to.</div></div>
 
   <div class="pozn"><b>Netflix, Disney+, HBO Max a spol.</b> – aplikácie najväčších streamovacích gigantov si strážia
     vlastné pravidlá, takže v nich ovládanie pôjde mierne obmedzene. Spustíš ich, šípky, touchpad, prehrávanie aj hlasitosť
