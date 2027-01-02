@@ -17,7 +17,7 @@
 <link rel="alternate" hreflang="sk" href="https://telkavkapse.cz/sk/">
 <link rel="alternate" hreflang="x-default" href="https://telkavkapse.cz/">
 <style>
-  :root { --bg:#0e1118; --panel:#181c26; --text:#f6f0e2; --tlum:#a3a9b8; --oranz:#ff9a3c; }
+  :root { --bg:#0e1118; --panel:#181c26; --text:#f6f0e2; --tlum:#a3a9b8; --oranz:#e8742a; }
   :root[data-theme="light"] { --bg:#faf7f1; --panel:#efe8da; --text:#1b1f2a; --tlum:#5f6675; --oranz:#c25b1c; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -54,7 +54,8 @@
 
   .novinky { background:var(--panel); border-radius:16px; padding:6px 18px 14px; margin:30px 0 0; }
   .novinky h2 { margin:14px 0 6px; }
-  .novinky .den { color:var(--oranz); font-weight:600; font-size:15px; margin:12px 0 2px; }
+  .novinky .den { color:var(--tlum); font-weight:600; font-size:15px; margin:12px 0 2px; }
+  .novinky summary { cursor:pointer; color:var(--tlum); font-weight:600; margin:14px 0 4px; }
   .novinky ul { margin:0; }
   .novinky li { margin:2px 0; }
   .ziskat { border-left-color:#4cd08a; }
@@ -63,7 +64,7 @@
   footer { margin-top:48px; color:var(--tlum); font-size:14px; }
   a { color:var(--oranz); }
   header .zdarma{margin:6px 0 0;font-size:14px;color:#a3a9b8}
-  header .zdarma a{color:#ff9a3c}
+  header .zdarma a{color:#e8742a}
   .jazyk { position:absolute; top:14px; right:16px; display:flex; gap:6px; }
   .jazyk a { display:flex; align-items:center; gap:6px; padding:4px 9px; border-radius:999px; background:var(--panel);
     color:var(--tlum); text-decoration:none; font-size:13px; font-weight:600; border:1px solid transparent; }
@@ -103,6 +104,7 @@
       <li><b>🔌 Spoľahlivejšie prvé pripojenie</b> k televízoru aj k ďalším zariadeniam.</li>
       <li><b>🎙️ Rada k hlasovému ovládaniu</b> – počkaj, kým sa Asistent na televízore otvorí.</li>
     </ul>
+    <details class="starsi"><summary>Staršie novinky</summary>
     <p class="den">20. 12. 2026 · verzia 1.2</p>
     <ul>
       <li><b>🔊 Hlasitosť pri ovládaní televízora</b> – opravy, aby tlačidlá reagovali vždy.</li>
@@ -186,6 +188,7 @@
         či telefón berie internet z Wi-Fi, alebo z mobilných dát. Hodí sa na chate aj na cestách.</li>
     </ul>
     <p class="den"><a href="../#novinky">Staršie novinky (po česky) →</a></p>
+    </details>
   </section>
 
   <div class="pozn ziskat" style="margin-top:18px"><b>Ako Telku získať?</b> Telka je na Google Play, zadarmo pre Česko a Slovensko.
